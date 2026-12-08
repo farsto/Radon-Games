@@ -11,7 +11,7 @@ import { epoxyPath } from "@mercuryworkshop/epoxy-transport";
 const isDev = process.env.NODE_ENV === 'development';
 // https://vite.dev/config/
 export default defineConfig({
-  base: process.env.GITHUB_PAGES ? "/Radon-Games/" : "/",
+  base: process.env.GITHUB_PAGES ? "/Geography-Games/" : "/",
   plugins: [
     tanstackRouter({
       target: 'react',
