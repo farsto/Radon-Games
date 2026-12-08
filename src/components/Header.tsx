@@ -1,5 +1,4 @@
 import { Transparent } from "../assets/Transparent";
-import { useMatch } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import type { IconType } from "react-icons/lib";
 import {
@@ -7,8 +6,7 @@ import {
   PiHouseBold,
   PiGithubLogoBold,
   PiDiscordLogoBold,
-  PiGearBold,
-  PiDetectiveBold
+  PiGearBold
 } from "react-icons/pi";
 
 const item = {
@@ -43,10 +41,6 @@ function Link(props: {
 }
 
 export function Header() {
-  const isProxy = useMatch({ from: "/proxy", shouldThrow: false });
-
-  if (isProxy) return null;
-
   return (
     <motion.nav
       className="flex h-16 w-full items-center justify-center border-b-2 border-text-secondary bg-bg-primary px-8 shadow-lg sm:justify-between md:px-16 lg:px-32 xl:px-48"
@@ -66,12 +60,11 @@ export function Header() {
       animate="visible"
     >
       <div className="flex gap-5">
-        <motion.a href="/" variants={item} aria-label="Home">
+        <motion.a href={import.meta.env.BASE_URL} variants={item} aria-label="Home">
           <Transparent className="h-6 w-auto" />
         </motion.a>
         <Link href="/" icon={PiHouseBold} text="Home" />
         <Link href="/games" icon={PiGameControllerBold} text="Games" />
-        <Link href="/proxy" icon={PiDetectiveBold} text="Proxy" />
       </div>
       <div className="hidden gap-5 sm:flex">
         <form method="GET" action="/search">

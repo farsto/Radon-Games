@@ -20,7 +20,7 @@ export function GameCard({ game }: { game: Game }) {
         <div className="absolute h-full w-full animate-pulse bg-bg-secondary" />
         <Image
           className="absolute left-0 top-0 h-full w-full transition-all group-hover:scale-105"
-          src={`/cdn/images/${game.id}.png?h=180&w=320`}
+          src={`${import.meta.env.BASE_URL}cdn/images/${game.id}.png?h=180&w=320`}
           alt={game.title}
         />
         <div

@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as ProxyRouteImport } from './routes/proxy'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PreferencesRouteImport } from './routes/preferences'
 import { Route as GamesRouteImport } from './routes/games'
@@ -21,11 +20,6 @@ import { Route as GameGameidRouteImport } from './routes/game/$gameid'
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProxyRoute = ProxyRouteImport.update({
-  id: '/proxy',
-  path: '/proxy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -64,7 +58,6 @@ export interface FileRoutesByFullPath {
   '/games': typeof GamesRoute
   '/preferences': typeof PreferencesRoute
   '/privacy': typeof PrivacyRoute
-  '/proxy': typeof ProxyRoute
   '/terms': typeof TermsRoute
   '/game/$gameid': typeof GameGameidRoute
   '/tag/$tag': typeof TagTagRoute
@@ -74,7 +67,6 @@ export interface FileRoutesByTo {
   '/games': typeof GamesRoute
   '/preferences': typeof PreferencesRoute
   '/privacy': typeof PrivacyRoute
-  '/proxy': typeof ProxyRoute
   '/terms': typeof TermsRoute
   '/game/$gameid': typeof GameGameidRoute
   '/tag/$tag': typeof TagTagRoute
@@ -85,7 +77,6 @@ export interface FileRoutesById {
   '/games': typeof GamesRoute
   '/preferences': typeof PreferencesRoute
   '/privacy': typeof PrivacyRoute
-  '/proxy': typeof ProxyRoute
   '/terms': typeof TermsRoute
   '/game/$gameid': typeof GameGameidRoute
   '/tag/$tag': typeof TagTagRoute
@@ -97,7 +88,6 @@ export interface FileRouteTypes {
     | '/games'
     | '/preferences'
     | '/privacy'
-    | '/proxy'
     | '/terms'
     | '/game/$gameid'
     | '/tag/$tag'
@@ -107,7 +97,6 @@ export interface FileRouteTypes {
     | '/games'
     | '/preferences'
     | '/privacy'
-    | '/proxy'
     | '/terms'
     | '/game/$gameid'
     | '/tag/$tag'
@@ -117,7 +106,6 @@ export interface FileRouteTypes {
     | '/games'
     | '/preferences'
     | '/privacy'
-    | '/proxy'
     | '/terms'
     | '/game/$gameid'
     | '/tag/$tag'
@@ -128,7 +116,6 @@ export interface RootRouteChildren {
   GamesRoute: typeof GamesRoute
   PreferencesRoute: typeof PreferencesRoute
   PrivacyRoute: typeof PrivacyRoute
-  ProxyRoute: typeof ProxyRoute
   TermsRoute: typeof TermsRoute
   GameGameidRoute: typeof GameGameidRoute
   TagTagRoute: typeof TagTagRoute
@@ -141,13 +128,6 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/proxy': {
-      id: '/proxy'
-      path: '/proxy'
-      fullPath: '/proxy'
-      preLoaderRoute: typeof ProxyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -200,7 +180,6 @@ const rootRouteChildren: RootRouteChildren = {
   GamesRoute: GamesRoute,
   PreferencesRoute: PreferencesRoute,
   PrivacyRoute: PrivacyRoute,
-  ProxyRoute: ProxyRoute,
   TermsRoute: TermsRoute,
   GameGameidRoute: GameGameidRoute,
   TagTagRoute: TagTagRoute,

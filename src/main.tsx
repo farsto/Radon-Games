@@ -9,7 +9,11 @@ import ReactDOM from "react-dom/client";
 
 const queryClient = new QueryClient();
 // Create a new router instance
-const router = createRouter({ routeTree, defaultPreload: "viewport" });
+const router = createRouter({
+  routeTree,
+  defaultPreload: "viewport",
+  basepath: import.meta.env.BASE_URL
+});
 
 // Register the router instance for type safety
 declare module "@tanstack/react-router" {
@@ -34,15 +38,15 @@ declare global {
   }
 }
 
-const title = localStorage.getItem("title")?.trim() || "Radon Games";
+const title = localStorage.getItem("title")?.trim() || "Geography Education Games";
 document.title = title;
-const icon = localStorage.getItem("icon")?.trim() || "/favicon.ico";
+const icon = localStorage.getItem("icon")?.trim() || `${import.meta.env.BASE_URL}favicon.ico`;
 document.querySelector('link[rel="icon"]')!.setAttribute("href", icon);
 
 if ("serviceWorker" in navigator) {
   if (window.scram) {
     navigator.serviceWorker
-      .register("/sw.js", {
+      .register(`${import.meta.env.BASE_URL}sw.js`, {
         scope: "/"
       })
       .then(() => {

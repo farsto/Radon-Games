@@ -13,7 +13,7 @@ export function Home() {
   const { data } = useQuery({
     queryKey: ["games"],
     queryFn: async () => {
-      return fetch("/games.json").then((res) => res.json());
+      return fetch(`${import.meta.env.BASE_URL}games.json`).then((res) => res.json());
     }
   });
 
